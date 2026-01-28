@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROOT ACCESS • KAIFU</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Share Tech Mono',monospace}
+
+body{
+  background:#000;
+  color:#00ff9c;
+  overflow:hidden;
+}
+
+/* CANVAS BACKGROUND */
+#codeBg{
+  position:fixed;
+  inset:0;
+  z-index:0;
+}
+
+/* SCANLINES */
+.scan{
+  position:fixed;
+  inset:0;
+  background:repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,.04) 0px,
+    rgba(255,255,255,.04) 1px,
+    transparent 3px
+  );
+  pointer-events:none;
+  z-index:5;
+}
+
+/* ALERT FLASH */
+.alert{
+  position:fixed;
+  inset:0;
+  background:rgba(255,0,0,.08);
+  animation:alert 1s infinite;
+  z-index:3;
+}
+@keyframes alert{
+  0%,100%{opacity:.12}
+  50%{opacity:.4}
+}
+
+/* TERMINAL WINDOW */
+.container{
+  position:relative;
+  z-index:6;
+  width:370px;
+  margin:auto;
+  margin-top:6vh;
+  background:#000;
+  border:2px solid #00ff9c;
+  animation:shake .12s infinite alternate;
+}
+@keyframes shake{
+  from{transform:translateX(-1.5px)}
+  to{transform:translateX(1.5px)}
+}
+
+/* TITLE BAR */
+.title-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:6px 10px;
+  background:#050505;
+  border-bottom:1px solid #00ff9c;
+}
+
+.title-left{
+  display:flex;
+  gap:6px;
+}
+.dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+}
+.red{background:#ff3b3b}
+.yellow{background:#ffcc00}
+.green{background:#00ff9c}
+
+.title-text{
+  font-size:11px;
+  color:#00ff9c;
+  opacity:.8;
+  letter-spacing:1px;
+}
+
+/* CONTENT */
+.content{
+  padding:28px;
+}
+
+h1{
+  color:#ff2e2e;
+  font-size:22px;
+  margin-bottom:6px;
+  animation:glitch .6s infinite;
+}
+@keyframes glitch{
+  0%{text-shadow:2px 0 red,-2px 0 cyan}
+  50%{text-shadow:-2px 0 red,2px 0 cyan}
+  100%{text-shadow:2px 0 red,-2px 0 cyan}
+}
+
+p{
+  font-size:12px;
+  opacity:.8;
+  margin-bottom:12px;
+}
+
+/* LINKS */
+.links{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.link{
+  padding:12px;
+  border:1px solid #00ff9c;
+  color:#00ff9c;
+  text-decoration:none;
+  text-align:center;
+  background:rgba(0,255,156,.08);
+  transition:.15s;
+}
+.link:hover{
+  background:#ff2e2e;
+  color:#000;
+}
+
+/* TERMINAL LOG */
+.terminal{
+  margin-top:12px;
+  font-size:11px;
+  line-height:1.55;
+  color:#00ffaa;
+  height:110px;
+  overflow:hidden;
+}
+
+footer{
+  margin-top:12px;
+  font-size:10px;
+  opacity:.6;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="codeBg"></canvas>
+<div class="alert"></div>
+<div class="scan"></div>
+
+<div class="container">
+
+  <!-- TITLE BAR -->
+  <div class="title-bar">
+    <div class="title-left">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+    </div>
+    <div class="title-text">root@kaifu:~/system</div>
+  </div>
+
+  <div class="content">
+    <h1>⚠ ROOT ACCESS</h1>
+    <p>Unauthorized session detected…</p>
+
+    <div class="links">
+      <a class="link" href="https://www.instagram.com/kaifu__0101" target="_blank">Instagram</a>
+      <a class="link" href="https://www.facebook.com/share/17JQuwrdzk/" target="_blank">Facebook</a>
+      <a class="link" href="https://t.me/yourusername" target="_blank">Telegram</a>
+      <a class="link" href="https://www.snapchat.com/add/kaifu_0101" target="_blank">Snapchat</a>
+    </div>
+
+    <div class="terminal" id="fgTerminal"></div>
+    <footer>SYSTEM BREACH • KAIFU</footer>
+  </div>
+
+</div>
+
+<script>
+/* CANVAS CODE EFFECT */
+const canvas=document.getElementById("codeBg");
+const ctx=canvas.getContext("2d");
+
+function resize(){
+  canvas.width=innerWidth;
+  canvas.height=innerHeight;
+}
+resize();
+addEventListener("resize",resize);
+
+const code=[
+"0 1 0 1","access granted","injecting payload",
+"root@system:~#","memory override","tracking disabled",
+"0 1 0 1 0 1 0 1"
+];
+
+function draw(){
+  ctx.fillStyle="rgba(0,0,0,0.15)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.font="13px Share Tech Mono";
+  ctx.fillStyle="#00ffd5";
+
+  for(let y=0;y<canvas.height;y+=18){
+    if(Math.random()>0.92){
+      ctx.fillText(
+        code[Math.floor(Math.random()*code.length)],
+        Math.random()*canvas.width,
+        y
+      );
+    }
+  }
+}
+setInterval(draw,50);
+
+/* FOREGROUND TERMINAL LOGS */
+const logs=[
+"connecting to proxy...",
+"routing traffic...",
+"injecting shellcode...",
+"memory overwrite successful...",
+"session secured...",
+"access card reading..."
+];
+let i=0;
+const fg=document.getElementById("fgTerminal");
+setInterval(()=>{
+  fg.innerHTML+=`> ${logs[i%logs.length]}<br>`;
+  fg.scrollTop=fg.scrollHeight;
+  i++;
+},700);
+</script>
+
+</body>
+</html>ocument.getElementById("fgTerminal");
+setInterval(()=>{
+  fg.innerHTML+=`> ${logs[i%logs.length]}<br>`;
+  fg.scrollTop=fg.scrollHeight;
+  i++;
+},700);
+</script>
+
+</body>
+</html>
